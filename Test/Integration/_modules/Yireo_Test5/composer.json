@@ -1,1 +1,9 @@
-{}
+{
+  "type": "magento2-module",
+  "require": {
+    "magento/framework": "^103.0",
+    "magento/module-catalog": "^104.0",
+    "magento/module-cms": "^104.0",
+    "magento/module-theme": "^101.0"
+  }
+}

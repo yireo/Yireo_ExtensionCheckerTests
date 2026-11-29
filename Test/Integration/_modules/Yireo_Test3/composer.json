@@ -1,1 +1,10 @@
-{}
+{
+  "name": "yireo/test3",
+  "type": "magento2-module",
+  "license": "Unknown-License",
+  "require": {
+    "php": ">=99.0",
+    "magento/framework": "*",
+    "magento/module-cms": "^104.0"
+  }
+}
