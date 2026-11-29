@@ -93,7 +93,7 @@ trait FixtureModules
     private function getCorePackageName(string $package): string
     {
         foreach (['magento/' . $package, 'mage-os/' . $package] as $name) {
-            if (InstalledVersions::isInstalled($name)) {
+            if (InstalledVersions::isInstalled($name) && InstalledVersions::getInstallPath($name) !== null) {
                 return $name;
             }
         }
