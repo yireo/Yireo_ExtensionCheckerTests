@@ -50,6 +50,6 @@ class OtherModuleInfoTest extends TestCase
 
     private function getFixturePath(string $moduleName): string
     {
-        return dirname(__DIR__, 2) . '/Integration/_modules/' . $moduleName;
+        return dirname(__DIR__, 2) . '/Integration/_files/' . $moduleName;
     }
 }

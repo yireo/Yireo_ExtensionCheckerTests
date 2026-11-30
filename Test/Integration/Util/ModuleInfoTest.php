@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Yireo\ExtensionChecker\Util\ModuleInfo;
 use Yireo\ExtensionCheckerTests\Test\Integration\Behaviour\FixtureModules;
 
-#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_modules')]
+#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_files')]
 class ModuleInfoTest extends TestCase
 {
     use FixtureModules;

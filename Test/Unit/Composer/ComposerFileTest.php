@@ -47,7 +47,7 @@ class ComposerFileTest extends TestCase
         return new ComposerFile(
             new ReadFactory(new DriverPool()),
             new Json(),
-            dirname(__DIR__, 2) . '/Integration/_modules/' . $moduleName . '/composer.json'
+            dirname(__DIR__, 2) . '/Integration/_files/' . $moduleName . '/composer.json'
         );
     }
 }

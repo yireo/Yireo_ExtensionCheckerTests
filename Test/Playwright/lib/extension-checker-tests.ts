@@ -9,7 +9,7 @@ export const HYVA_THEME = 'Hyva/default-csp';
 
 export const PRODUCT = {sku: 'yireo-extensioncheckertests-product', name: 'Yireo ExtensionCheckerTests Product'};
 
-export const FIXTURE_MODULES_PATH = 'vendor/yireo/module-extension-checker-tests/Test/Integration/_modules';
+export const FIXTURE_MODULES_PATH = 'vendor/yireo/module-extension-checker-tests/Test/Integration/_files';
 
 const token = () => process.env.TEST_TOKEN;
 

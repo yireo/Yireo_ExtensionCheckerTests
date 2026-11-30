@@ -13,7 +13,7 @@ use Yireo\ExtensionChecker\Scan\ScanComposerFile;
 use Yireo\ExtensionChecker\Util\CacheFile;
 use Yireo\ExtensionCheckerTests\Test\Integration\Behaviour\FixtureModules;
 
-#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_modules')]
+#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_files')]
 class ScanComposerFileTest extends TestCase
 {
     use FixtureModules;

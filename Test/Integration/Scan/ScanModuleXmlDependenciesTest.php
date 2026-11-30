@@ -10,7 +10,7 @@ use Yireo\ExtensionChecker\Message\MessageGroupLabels;
 use Yireo\ExtensionChecker\Scan\ScanModuleXmlDependencies;
 use Yireo\ExtensionCheckerTests\Test\Integration\Behaviour\FixtureModules;
 
-#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_modules')]
+#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_files')]
 class ScanModuleXmlDependenciesTest extends TestCase
 {
     use FixtureModules;

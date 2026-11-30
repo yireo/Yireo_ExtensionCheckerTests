@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Yireo\ExtensionChecker\Component\ComponentFactory;
 use Yireo\ExtensionCheckerTests\Test\Integration\Behaviour\FixtureModules;
 
-#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_modules')]
+#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_files')]
 class ComponentFactoryTest extends TestCase
 {
     use FixtureModules;

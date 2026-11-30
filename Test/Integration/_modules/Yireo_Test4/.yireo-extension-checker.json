@@ -1,7 +1,0 @@
-{
-  "ignore": [
-    "Magento_Cms",
-    "magento/module-cms",
-    "Magento_Catalog"
-  ]
-}

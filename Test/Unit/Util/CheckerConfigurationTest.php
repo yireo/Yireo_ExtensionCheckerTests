@@ -49,7 +49,7 @@ class CheckerConfigurationTest extends TestCase
     {
         $componentRegistrar = $this->createMock(ComponentRegistrar::class);
         $componentRegistrar->method('getPath')->willReturnCallback(
-            fn (string $type, string $moduleName) => dirname(__DIR__, 2) . '/Integration/_modules/' . $moduleName
+            fn (string $type, string $moduleName) => dirname(__DIR__, 2) . '/Integration/_files/' . $moduleName
         );
 
         return new CheckerConfiguration($componentRegistrar);
