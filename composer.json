@@ -5,7 +5,7 @@
     "type": "magento2-module",
     "require": {
         "magento/framework": "^102.0|^103.0",
-        "yireo/magento2-extensionchecker": "^2.6"
+        "yireo/magento2-extensionchecker": "^2.8"
     },
     "require-dev": {
         "ext-json": "*",
