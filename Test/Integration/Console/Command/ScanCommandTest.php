@@ -3,14 +3,12 @@
 namespace Yireo\ExtensionCheckerTests\Test\Integration\Console\Command;
 
 use Magento\Framework\App\ObjectManager;
-use Magento\TestFramework\Fixture\ComponentsDir;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 use Yireo\ExtensionChecker\Console\Command\ScanCommand;
 use Yireo\ExtensionChecker\Message\MessageGroupLabels;
 use Yireo\ExtensionCheckerTests\Test\Integration\Behaviour\FixtureModules;
 
-#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_files')]
 class ScanCommandTest extends TestCase
 {
     use FixtureModules;

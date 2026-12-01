@@ -3,14 +3,12 @@
 namespace Yireo\ExtensionCheckerTests\Test\Integration\Scan;
 
 use Magento\Framework\App\ObjectManager;
-use Magento\TestFramework\Fixture\ComponentsDir;
 use PHPUnit\Framework\TestCase;
 use Yireo\ExtensionChecker\ComponentDetector\ComponentDetectorList;
 use Yireo\ExtensionChecker\Message\MessageGroupLabels;
 use Yireo\ExtensionChecker\Scan\ScanComposerRequirements;
 use Yireo\ExtensionCheckerTests\Test\Integration\Behaviour\FixtureModules;
 
-#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_files')]
 class ScanComposerRequirementsTest extends TestCase
 {
     use FixtureModules;

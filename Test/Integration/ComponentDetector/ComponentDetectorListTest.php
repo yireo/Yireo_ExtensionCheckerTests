@@ -3,13 +3,11 @@
 namespace Yireo\ExtensionCheckerTests\Test\Integration\ComponentDetector;
 
 use Magento\Framework\App\ObjectManager;
-use Magento\TestFramework\Fixture\ComponentsDir;
 use PHPUnit\Framework\TestCase;
 use Yireo\ExtensionChecker\Component\Component;
 use Yireo\ExtensionChecker\ComponentDetector\ComponentDetectorList;
 use Yireo\ExtensionCheckerTests\Test\Integration\Behaviour\FixtureModules;
 
-#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_files')]
 class ComponentDetectorListTest extends TestCase
 {
     use FixtureModules;

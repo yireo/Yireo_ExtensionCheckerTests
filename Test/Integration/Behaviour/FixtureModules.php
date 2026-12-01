@@ -7,6 +7,7 @@ use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\App\ObjectManager;
 use Magento\Framework\Autoload\AutoloaderRegistry;
 use Magento\Framework\Component\ComponentRegistrar;
+use ReflectionProperty;
 use Yireo\ExtensionChecker\Config\RuntimeConfig;
 use Yireo\ExtensionChecker\Message\Message;
 use Yireo\ExtensionChecker\Message\MessageBucket;
@@ -16,12 +17,24 @@ trait FixtureModules
 {
     private static array $fixtureModules = ['Yireo_Test1', 'Yireo_Test2', 'Yireo_Test3', 'Yireo_Test4', 'Yireo_Test5'];
 
+    private ?array $originalComponentPaths = null;
+
     protected function setUp(): void
     {
         parent::setUp();
 
+        $this->originalComponentPaths = $this->getComponentPathsProperty()->getValue();
+
         foreach (self::$fixtureModules as $moduleName) {
             [$vendor, $module] = explode('_', $moduleName);
+            if ($this->getFixtureModulePath($moduleName) === '') {
+                ComponentRegistrar::register(
+                    ComponentRegistrar::MODULE,
+                    $moduleName,
+                    dirname(__DIR__) . '/_files/' . $moduleName
+                );
+            }
+
             $modulePath = $this->getFixtureModulePath($moduleName);
             $this->assertNotEmpty($modulePath, 'Fixture module "' . $moduleName . '" is not registered');
             AutoloaderRegistry::getAutoloader()->addPsr4($vendor . '\\' . $module . '\\', $modulePath . '/');
@@ -40,7 +53,17 @@ trait FixtureModules
             ->setSkipLicenseCheck(false)
             ->setVerbose(false);
 
+        if ($this->originalComponentPaths !== null) {
+            $this->getComponentPathsProperty()->setValue(null, $this->originalComponentPaths);
+            $this->originalComponentPaths = null;
+        }
+
         parent::tearDown();
+    }
+
+    private function getComponentPathsProperty(): ReflectionProperty
+    {
+        return new ReflectionProperty(ComponentRegistrar::class, 'paths');
     }
 
     private function getFixtureModulePath(string $moduleName): string

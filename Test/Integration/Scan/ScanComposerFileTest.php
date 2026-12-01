@@ -6,14 +6,12 @@ use GuzzleHttp\Client;
 use GuzzleHttp\ClientFactory;
 use GuzzleHttp\Exception\TransferException;
 use Magento\Framework\App\ObjectManager;
-use Magento\TestFramework\Fixture\ComponentsDir;
 use PHPUnit\Framework\TestCase;
 use Yireo\ExtensionChecker\Message\MessageGroupLabels;
 use Yireo\ExtensionChecker\Scan\ScanComposerFile;
 use Yireo\ExtensionChecker\Util\CacheFile;
 use Yireo\ExtensionCheckerTests\Test\Integration\Behaviour\FixtureModules;
 
-#[ComponentsDir('../../../../vendor/yireo/module-extension-checker-tests/Test/Integration/_files')]
 class ScanComposerFileTest extends TestCase
 {
     use FixtureModules;
