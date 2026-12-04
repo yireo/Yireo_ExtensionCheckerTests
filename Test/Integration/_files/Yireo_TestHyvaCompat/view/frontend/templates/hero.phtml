@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var \Hyva\Theme\Model\ViewModelRegistry $viewModels */
+
+$heroicons = $viewModels->require(\Hyva\Theme\ViewModel\HeroiconsOutline::class);
+?>
+<div class="yireo-hero">
+    <?= /* @noEscape */ $heroicons->checkHtml('', 24, 24) ?>
+    <?= $escaper->escapeHtml(__('Hello')) ?>
+</div>
