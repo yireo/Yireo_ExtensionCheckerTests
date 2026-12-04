@@ -1,0 +1,9 @@
+{
+  "name": "yireo/test-src-layout",
+  "type": "magento2-module",
+  "license": "OSL-3.0",
+  "require": {
+    "magento/framework": "^103.0",
+    "magento/module-catalog": "^104.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "yireo/test-mage-os-packages",
+  "type": "magento2-module",
+  "license": "OSL-3.0",
+  "require": {
+    "mage-os/framework": "^1.0",
+    "mage-os/module-customer": "^1.0"
+  }
+}
