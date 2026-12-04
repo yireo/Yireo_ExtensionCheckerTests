@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Yireo_TestAdminConfig::menu" title="Yireo Test" module="Yireo_TestAdminConfig" resource="Yireo_TestAdminConfig::config" action="adminhtml/system_config/edit/section/yireo_test_admin_config" parent="Magento_Backend::stores_settings" sortOrder="100"/>
+    </menu>
+</config>

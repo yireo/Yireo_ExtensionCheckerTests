@@ -1,0 +1,10 @@
+{
+  "name": "yireo/test-admin-config",
+  "type": "magento2-module",
+  "license": "OSL-3.0",
+  "require": {
+    "magento/framework": "^103.0",
+    "magento/module-backend": "^102.0",
+    "magento/module-config": "^101.2"
+  }
+}

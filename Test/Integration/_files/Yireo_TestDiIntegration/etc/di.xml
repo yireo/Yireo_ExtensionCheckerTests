@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Customer\Model\Session">
+        <plugin name="Yireo_TestDiIntegration::customerSession" type="Yireo\TestDiIntegration\Plugin\CustomerSessionPlugin"/>
+    </type>
+
+    <virtualType name="Yireo\TestDiIntegration\Virtual\ProductBlock" type="Magento\Framework\View\Element\Template">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="product_repository" xsi:type="object">Magento\Catalog\Model\ProductRepository\Proxy</item>
+            </argument>
+        </arguments>
+    </virtualType>
+</config>

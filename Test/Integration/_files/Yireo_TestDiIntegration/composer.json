@@ -1,0 +1,9 @@
+{
+  "name": "yireo/test-di-integration",
+  "type": "magento2-module",
+  "license": "OSL-3.0",
+  "require": {
+    "magento/framework": "^103.0",
+    "magento/module-customer": "^103.0"
+  }
+}
