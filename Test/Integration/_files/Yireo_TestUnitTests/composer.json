@@ -1,0 +1,11 @@
+{
+  "name": "yireo/test-unit-tests",
+  "type": "magento2-module",
+  "license": "OSL-3.0",
+  "require": {
+    "magento/framework": "^103.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "*"
+  }
+}

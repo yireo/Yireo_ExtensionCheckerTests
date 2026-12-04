@@ -1,0 +1,7 @@
+{
+  "ignore": [
+    "magento/module-customer",
+    "mage-os/module-customer",
+    42
+  ]
+}
