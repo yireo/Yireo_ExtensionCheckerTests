@@ -13,7 +13,7 @@ class ModuleInfoTest extends TestCase
 
     public function testFixtureModulesAreKnown()
     {
-        foreach (['Yireo_Test1', 'Yireo_Test2', 'Yireo_Test3', 'Yireo_Test4', 'Yireo_Test5'] as $moduleName) {
+        foreach ($this->getFixtureModuleNames() as $moduleName) {
             $this->assertTrue($this->getModuleInfo()->isKnown($moduleName), $moduleName);
         }
 

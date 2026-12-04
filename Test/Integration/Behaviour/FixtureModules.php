@@ -12,10 +12,37 @@ use Yireo\ExtensionChecker\Config\RuntimeConfig;
 use Yireo\ExtensionChecker\Message\Message;
 use Yireo\ExtensionChecker\Message\MessageBucket;
 use Yireo\ExtensionChecker\Message\MessageGroupLabels;
+use Yireo\ExtensionChecker\Scan\Scan;
 
 trait FixtureModules
 {
-    private static array $fixtureModules = ['Yireo_Test1', 'Yireo_Test2', 'Yireo_Test3', 'Yireo_Test4', 'Yireo_Test5'];
+    private static array $fixtureModules = [
+        'Yireo_Test1' => 'Yireo_Test1',
+        'Yireo_Test2' => 'Yireo_Test2',
+        'Yireo_Test3' => 'Yireo_Test3',
+        'Yireo_Test4' => 'Yireo_Test4',
+        'Yireo_Test5' => 'Yireo_Test5',
+        'Yireo_TestAdminConfig' => 'Yireo_TestAdminConfig',
+        'Yireo_TestBrokenComposerJson' => 'Yireo_TestBrokenComposerJson',
+        'Yireo_TestCliCommand' => 'Yireo_TestCliCommand',
+        'Yireo_TestCrossVendor' => 'Yireo_TestCrossVendor',
+        'Yireo_TestDataPatch' => 'Yireo_TestDataPatch',
+        'Yireo_TestDeprecatedUsage' => 'Yireo_TestDeprecatedUsage',
+        'Yireo_TestDiIntegration' => 'Yireo_TestDiIntegration',
+        'Yireo_TestGraphQl' => 'Yireo_TestGraphQl',
+        'Yireo_TestHyvaCompat' => 'Yireo_TestHyvaCompat',
+        'Yireo_TestIgnoreByPackage' => 'Yireo_TestIgnoreByPackage',
+        'Yireo_TestInvalidCheckerConfig' => 'Yireo_TestInvalidCheckerConfig',
+        'Yireo_TestLibraryDependencies' => 'Yireo_TestLibraryDependencies',
+        'Yireo_TestLumaFrontend' => 'Yireo_TestLumaFrontend',
+        'Yireo_TestMageOsPackages' => 'Yireo_TestMageOsPackages',
+        'Yireo_TestNoComposerJson' => 'Yireo_TestNoComposerJson',
+        'Yireo_TestNonInstantiable' => 'Yireo_TestNonInstantiable',
+        'Yireo_TestPhpExtensions' => 'Yireo_TestPhpExtensions',
+        'Yireo_TestSrcLayout' => 'Yireo_TestSrcLayout/src',
+        'Yireo_TestStaleDependencies' => 'Yireo_TestStaleDependencies',
+        'Yireo_TestUnitTests' => 'Yireo_TestUnitTests',
+    ];
 
     private ?array $originalComponentPaths = null;
 
@@ -25,23 +52,45 @@ trait FixtureModules
 
         $this->originalComponentPaths = $this->getComponentPathsProperty()->getValue();
 
-        foreach (self::$fixtureModules as $moduleName) {
-            [$vendor, $module] = explode('_', $moduleName);
-            if ($this->getFixtureModulePath($moduleName) === '') {
-                ComponentRegistrar::register(
-                    ComponentRegistrar::MODULE,
-                    $moduleName,
-                    dirname(__DIR__) . '/_files/' . $moduleName
-                );
-            }
-
+        foreach (self::$fixtureModules as $moduleName => $relativePath) {
             $modulePath = $this->getFixtureModulePath($moduleName);
-            $this->assertNotEmpty($modulePath, 'Fixture module "' . $moduleName . '" is not registered');
-            AutoloaderRegistry::getAutoloader()->addPsr4($vendor . '\\' . $module . '\\', $modulePath . '/');
+            $this->registerFixtureModule($moduleName, $modulePath ?: $this->getFixtureFolder() . '/' . $relativePath);
+            $this->assertNotEmpty($this->getFixtureModulePath($moduleName), 'Fixture module "' . $moduleName . '" is not registered');
         }
 
         $this->writeLicenseListCache(['OSL-3.0', 'MIT']);
         $this->getMessageBucket()->clean();
+    }
+
+    private function scanModule(string $moduleName): array
+    {
+        ObjectManager::getInstance()->get(Scan::class)->scan($moduleName, '');
+        return $this->getMessages();
+    }
+
+    private function message(string $group, string $message, string $module): array
+    {
+        return ['group' => $group, 'message' => $message, 'module' => $module];
+    }
+
+    private function getFixtureModuleNames(): array
+    {
+        return array_keys(self::$fixtureModules);
+    }
+
+    private function getFixtureFolder(): string
+    {
+        return dirname(__DIR__) . '/_files';
+    }
+
+    private function registerFixtureModule(string $moduleName, string $modulePath): void
+    {
+        [$vendor, $module] = explode('_', $moduleName);
+        if ($this->getFixtureModulePath($moduleName) === '') {
+            ComponentRegistrar::register(ComponentRegistrar::MODULE, $moduleName, $modulePath);
+        }
+
+        AutoloaderRegistry::getAutoloader()->addPsr4($vendor . '\\' . $module . '\\', $modulePath . '/');
     }
 
     protected function tearDown(): void
